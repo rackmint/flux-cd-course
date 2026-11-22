@@ -1,0 +1,26 @@
+# NOT applied automatically. While building trust, push to a separate branch and merge a pull request:
+# the change reaches the cluster only after the merge. Only push.branch differs from the main example.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: flux-system
+  namespace: flux-system
+spec:
+  interval: 30m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        name: fluxcdbot
+        email: fluxcdbot@users.noreply.github.com
+      messageTemplate: "Automated image update"
+    push:
+      branch: flux-image-updates
+  update:
+    path: ./apps
+    strategy: Setters

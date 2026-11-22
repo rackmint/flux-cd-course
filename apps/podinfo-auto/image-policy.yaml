@@ -1,0 +1,13 @@
+# Chooses one tag: the highest 6.x version.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: podinfo
+  policy:
+    semver:
+      range: 6.x
+  # Other policy types: numerical, alphabetical (add filterTags with a regex for tag-name rules)

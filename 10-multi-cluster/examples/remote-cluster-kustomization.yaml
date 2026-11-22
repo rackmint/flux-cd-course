@@ -1,0 +1,19 @@
+# NOT applied automatically. The alternative model: one control cluster applies to a remote cluster
+# through a kubeconfig Secret. This centralizes control but also puts credentials for every cluster in
+# the control cluster. Prefer one Flux installation per cluster unless you have a clear reason.
+# Use cloud workload identity instead of long-lived kubeconfigs where your platform supports it.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-remote
+  namespace: flux-system
+spec:
+  interval: 10m
+  kubeConfig:
+    secretRef:
+      name: production-kubeconfig
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./apps/production
+  prune: true

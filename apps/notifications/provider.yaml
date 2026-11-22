@@ -1,0 +1,12 @@
+# Where to send alerts. The Secret "slack-url" (key: address) holds the webhook URL:
+# ./12-notifications/create-slack-secret.sh
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+  name: slack
+  namespace: flux-system
+spec:
+  type: slack
+  channel: deployments
+  secretRef:
+    name: slack-url

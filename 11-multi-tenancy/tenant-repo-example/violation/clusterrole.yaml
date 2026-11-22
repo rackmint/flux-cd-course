@@ -1,0 +1,10 @@
+# Copy this into the tenant repository (outside the violation/ folder name) to test isolation:
+# a cluster-wide resource that the tenant's service account is NOT allowed to create.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tenant-escape-attempt
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]

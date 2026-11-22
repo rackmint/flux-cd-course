@@ -1,0 +1,10 @@
+# Shared infrastructure (stands in for ingress, cert-manager, monitoring) plus what differs per environment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: platform
+resources:
+  - ../base
+configMapGenerator:
+  - name: platform-info
+    literals:
+      - ENVIRONMENT=production

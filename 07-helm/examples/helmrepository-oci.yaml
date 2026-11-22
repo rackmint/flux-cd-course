@@ -1,0 +1,11 @@
+# NOT applied automatically. A chart from an OCI registry: same HelmRelease, but its sourceRef
+# points at this HelmRepository (name: podinfo-oci). Private registries: add secretRef.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: podinfo-oci
+  namespace: podinfo
+spec:
+  type: oci
+  interval: 1h
+  url: oci://ghcr.io/stefanprodan/charts

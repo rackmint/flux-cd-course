@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+  namespace: podinfo
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: podinfo
+      version: "6.x"            # semver range: follows new minor and patch releases
+      sourceRef:
+        kind: HelmRepository
+        name: podinfo
+      interval: 1h
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3                # after the retries, a failed upgrade rolls back to the last good release
+  # To also correct manual edits to chart-managed resources, uncomment:
+  # driftDetection:
+  #   mode: enabled
+  values:
+    replicaCount: 2
+    ui:
+      color: "#34577c"

@@ -1,0 +1,13 @@
+# NOT applied automatically. Post deployment results back to GitHub as commit statuses.
+# Needs a Secret "github-token" with a "token" key (permission to write commit statuses),
+# and an Alert listing the Kustomization as its eventSource.
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+  name: github-status
+  namespace: flux-system
+spec:
+  type: github
+  address: https://github.com/YOUR-GITHUB-USER/flux-cd-course
+  secretRef:
+    name: github-token

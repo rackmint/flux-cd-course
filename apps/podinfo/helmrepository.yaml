@@ -1,0 +1,9 @@
+# Tells source-controller where charts live. By itself this installs nothing.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: podinfo
+  namespace: podinfo
+spec:
+  interval: 1h
+  url: https://stefanprodan.github.io/podinfo

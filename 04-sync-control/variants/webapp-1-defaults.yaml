@@ -1,0 +1,14 @@
+# Intervals only. prune is explicitly off: Flux creates and updates, but never deletes.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: webapp
+  namespace: flux-system
+spec:
+  interval: 10m          # how often manifests are re-applied and drift is corrected
+  retryInterval: 2m      # how long to wait before retrying after a failed reconciliation
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./apps/webapp
+  prune: false

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shared-info
+  namespace: shared-services
+data:
+  note: "Stands in for an ingress controller or cert-manager that apps depend on"

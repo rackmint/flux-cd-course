@@ -1,0 +1,13 @@
+# The platform admin registers tenants. Each tenant's own repository then takes over inside its namespace.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tenants
+  namespace: flux-system
+spec:
+  interval: 10m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./tenants/dev
+  prune: true

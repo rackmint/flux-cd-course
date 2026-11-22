@@ -1,0 +1,19 @@
+# NOT applied automatically. Environment-specific values layered on shared defaults.
+# valuesFrom is merged first; inline `values` override it. When the ConfigMap/Secret changes,
+# helm-controller upgrades the release.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: podinfo-values
+  namespace: podinfo
+data:
+  values.yaml: |
+    replicaCount: 3
+    ui:
+      message: "values from a ConfigMap"
+---
+# In the HelmRelease spec:
+#   valuesFrom:
+#     - kind: ConfigMap
+#       name: podinfo-values
+#       valuesKey: values.yaml

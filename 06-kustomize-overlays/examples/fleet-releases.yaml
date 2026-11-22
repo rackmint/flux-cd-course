@@ -1,0 +1,12 @@
+# NOT applied automatically. Make production deliberate: track released tags instead of a branch,
+# so production only changes when you cut a release. Use it as the sourceRef of a production Kustomization.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: fleet-releases
+  namespace: flux-system
+spec:
+  interval: 5m
+  url: https://github.com/YOUR-GITHUB-USER/flux-cd-course
+  ref:
+    semver: ">=1.0.0"

@@ -1,0 +1,18 @@
+# Accepts webhooks from GitHub and reconciles the flux-system GitRepository immediately.
+# The Secret "webhook-token" (key: token) is the shared secret: ./12-notifications/create-webhook-token.sh
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Receiver
+metadata:
+  name: github-receiver
+  namespace: flux-system
+spec:
+  type: github
+  events:
+    - ping
+    - push
+  secretRef:
+    name: webhook-token
+  resources:
+    - apiVersion: source.toolkit.fluxcd.io/v1
+      kind: GitRepository
+      name: flux-system
