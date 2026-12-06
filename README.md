@@ -1,4 +1,4 @@
-# Flux CD Course: Example Repository
+# Flux CD Course:
 
 Hands-on examples for the **Flux CD** course at **https://rackmint.com/learn/flux-cd/**.
 
